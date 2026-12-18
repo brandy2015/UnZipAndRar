@@ -34,3 +34,7 @@ Add  XYZZipKit  folder into your project.
 
 ## Example usage
 Import XYZZipKit
+
+## SwiftPM / SPM
+
+iOS/iPadOS 18+，Swift 6。Xcode 添加 `https://github.com/brandy2015/UnZipAndRar.git`，选择 `spm-ios18` 分支和 `UnZipAndRar` 产品。[完整说明](SPM_SUPPORT.md)。
