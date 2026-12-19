@@ -1,5 +1,3 @@
-# UnZipAndRar migration
+# UnZipAndRar maintenance
 
-Branch spm-ios18. 保留 ZIP、带密码 ZIP 和 RAR 路径。SPM 固定 Zip 2.1.1 与 UnrarKit 2.11.0-beta2；RAR 预发布版本只在迁移分支，不应用到稳定包。
-
-Evidence and installation: [SPM_SUPPORT.md](SPM_SUPPORT.md).
+SwiftPM only on main. Pin Zip 2.1.1 and stable Unrar.swift 0.5.5. Dec 19, 2026: replaced the UnrarKit prerelease with a streamed extraction adapter. Historical CocoaPods releases remain unchanged. Do not accept partial RAR outputs or log passwords. Synthetic test fixtures and their licenses are in Tests.

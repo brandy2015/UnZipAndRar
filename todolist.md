@@ -1,4 +1,3 @@
-# Remaining checks
-
-- [ ] Verify encrypted RAR success/failure, multivolume/large archives and safe extraction paths. Re-evaluate a stable UnrarKit tag before releasing.
-- [ ] Verify iOS 18 physical device, original CocoaPods host, hosted CI and signed archive before stable release.
+# UnZipAndRar verification
+- [x] Replace prerelease RAR dependency with a stable SwiftPM release.
+- [ ] iOS 18 hardware and signed downstream app smoke tests.

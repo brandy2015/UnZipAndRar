@@ -1,15 +1,13 @@
-# UnZipAndRar SwiftPM / 支持说明
-iOS/iPadOS 18+, Swift 6, Swift tools 6.2+. In Xcode Add Package Dependencies choose the `spm-ios18` branch. This is not a stable release.
+# SwiftPM / 支持说明
+
+Xcode → Add Package Dependencies → `https://github.com/brandy2015/UnZipAndRar.git` → Branch: `main`，选择 `UnZipAndRar`。最低 iOS/iPadOS 18，Swift 6 语言模式，工具链 6.2+。
 
 ```swift
-.package(url: "https://github.com/brandy2015/UnZipAndRar.git", branch: "spm-ios18")
-.product(name: "UnZipAndRar", package: "UnZipAndRar")
-// source:
-import UnZipAndRar
+.package(url: "https://github.com/brandy2015/UnZipAndRar.git", branch: "main")
 ```
 
-- 保留 ZIP、带密码 ZIP 和 RAR 路径。SPM 固定 Zip 2.1.1 与 UnrarKit 2.11.0-beta2；RAR 预发布版本只在迁移分支，不应用到稳定包。
-- The older UnrarKit 2.9/2.10 tags do not expose SwiftPM. Test RAR coverage and wait for a stable compatible version before shipping.
-- 验证 / Validation: M6-2 / Xcode 27.3 / Swift 6.4.4, iOS 18 deployment target. Existing iOS 27.3 simulator passed two tests: password-protected ZIP round trip and exact RAR fixture extraction.
-- Original Podspec remains available; do not link both the Pod and SPM in one target.
-- Hosted CI, iOS 18 physical runtime, full Pods integration, and signed release archive not verified.
+- ZIP 使用 Zip 2.1.1；RAR 使用正式版 Unrar.swift 0.5.5（UnRAR 7.30），不再依赖 UnrarKit beta。
+- RAR 文件分块写盘，全部完成后才发布输出。支持普通 RAR、文件加密、头部加密和从第一卷打开的分卷 RAR；用已知密码解压，不支持创建 RAR。
+- 仅维护 SwiftPM。已有 CocoaPods 版本、标签和旧兼容代码保留，不再发布 Pod 更新；勿在同一目标混用。iOS 18 真机、往年的特定归档格式和签名 App 未在本轮验收。
+
+- M6-2 / Xcode 27.3: iOS 18 deployment target, dual-architecture build with the other 21 SwiftPM libraries. Five iOS 27.3 simulator tests passed: ZIP, plain RAR, encrypted files/headers, valid split RAR, and failure without partial output when a volume is missing.

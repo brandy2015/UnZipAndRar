@@ -1,0 +1,1 @@
+The encrypted and volumes fixtures are from the Unrar.swift 0.5.5 test suite, revision 865beff5175b6e44b7a8b8c278e0cdca8491e3bb. See Unrar.swift-LICENSE.txt.

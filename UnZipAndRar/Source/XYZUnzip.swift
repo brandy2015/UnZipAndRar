@@ -9,7 +9,9 @@
 import UIKit
 import Zip
 //import FileKit
+#if !SWIFT_PACKAGE
 import UnrarKit
+#endif
 import XYZTimeKit
 import XYZPathKit
 
@@ -28,26 +30,7 @@ public class XYZZipObjcet: NSObject {
                     progressX(progressx)
                 })
             }else{
-                //Rar
-                let archive = try? URKArchive(path: filePathX.url.path)
-                if (archive?.isPasswordProtected()) ?? false{
-                    print("需要密码")
-                    //  弹出输入密码框
-                    
-                    
-                    返回路径 = 解压缩RARWithPath(VC: VC, From: filePathX, Password: "", progressX: { (Progress) in
-                        progressX(Progress)
-                        
-                    })
-                    
-                    
-                }else{
-                    print("不需要密码")
-                    返回路径 = 解压缩RARWithPath(VC: VC, From: filePathX, progressX: { (Progress) in
-                        progressX(Progress)
-                    })
-                    
-                }
+                返回路径 = 解压缩RARWithPath(VC: VC, From: filePathX, progressX: progressX)
             }
         }else{print("因为不是zip和rar所以无法解压缩")}
         
@@ -70,6 +53,20 @@ public class XYZZipObjcet: NSObject {
         let To = To + (From.fileNameCutEx + XYZTime.NowString)
         
         
+        #if SWIFT_PACKAGE
+        do {
+            try extractRAR(from: From.url, to: To.url, password: Password, progress: progressX)
+            解压次数 = 0
+        } catch RARFailure.passwordRequired {
+            解压次数 = 0
+            J解压缩密码ZipRAR(From: From, VC: VC)
+        } catch RARFailure.wrongPassword {
+            解压次数 += 1
+            J解压缩密码ZipRAR(From: From, VC: VC)
+        } catch {
+            print("RAR 解压失败")
+        }
+        #else
         let archive = try? URKArchive(path: From.url.path)
         if (archive?.isPasswordProtected()) ?? false{
             archive?.password = Password
@@ -101,6 +98,8 @@ public class XYZZipObjcet: NSObject {
             解压次数 += 1
         }
         
+        #endif
+
         let textFiles = To.find(searchDepth: 3) { path in
             path.url.path.contains("__MACOSX")
             
@@ -203,7 +202,6 @@ public class XYZZipObjcet: NSObject {
                 
                 
                 
-                print(x)
             }else{
                 print("无密码")
             }
@@ -212,6 +210,7 @@ public class XYZZipObjcet: NSObject {
         jiesuoAction.isEnabled = false
         alert.addTextField { (textField2:UITextField) -> Void in
             textField2.placeholder = "Password？"
+            textField2.isSecureTextEntry = true
 
             NotificationCenter.default.addObserver(forName:  UITextField.textDidChangeNotification, object: textField2, queue: OperationQueue.main) { (notification) in
                 jiesuoAction.isEnabled  = textField2.text != ""

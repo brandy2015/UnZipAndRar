@@ -1,5 +1,4 @@
 [![License MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat)](https://github.com/cywd/FitRefresh/blob/master/LICENSE) 
-[![CocoaPods](http://img.shields.io/cocoapods/v/UnZipAndRar.svg?style=flat)](http://cocoapods.org/?q=UnZipAndRar)
 
 
 
@@ -22,7 +21,7 @@ Easy way in Swift
 
 ## Installation
 
-### CocoaPods
+### CocoaPods（历史资料，不再维护）
 
 ``` ruby
 pod 'XYZZipKit'
@@ -37,4 +36,6 @@ Import XYZZipKit
 
 ## SwiftPM / SPM
 
-iOS/iPadOS 18+，Swift 6。Xcode 添加 `https://github.com/brandy2015/UnZipAndRar.git`，选择 `spm-ios18` 分支和 `UnZipAndRar` 产品。[完整说明](SPM_SUPPORT.md)。
+iOS/iPadOS 18+，Swift 6。Xcode 添加 `https://github.com/brandy2015/UnZipAndRar.git`，选择 `main` 分支和 `UnZipAndRar` 产品。[完整说明](SPM_SUPPORT.md)。
+
+仅维护 SwiftPM。既有 CocoaPods 版本、标签及兼容源码保留，不发布新的 Pod 更新。不要在同一目标内混用两个版本。
